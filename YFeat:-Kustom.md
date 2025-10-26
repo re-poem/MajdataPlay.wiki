@@ -1,3 +1,6 @@
+#Kustom
+先在这里对Kustom的空判断做一个介绍，当你不包含双引号时，皮肤不会被修改，类似的单引号也一样，但你如果加了引号又放空，那么按照皮肤/音频将为空。所以如果你两个都需要修改，但有一小部分保持原样，可能要大费周章地找一下原文件，皮肤可以直接通过子路径解决，音频可以直接复制原音频文件名称（所以请不要让你的放在Kustom目录下的音频与原版音频的文件重名！包含子目录的情况除外，KustomWav的读取类似展开Kustom文件夹，如果你把Kustom文件夹内所有东西复制出来到SFX目录不会出现问题那就没事）。以下均为**note包含引号**的情况。
+
 # KustomSkin
 ## 使用方法
 `1k-5[4:2]k"1.png"`
@@ -11,7 +14,7 @@
 
 下列是各种note读取皮肤的逻辑（所有图片均不含有空检测，即你可以输入k":"而让note隐身。）
 
-特殊的是，冒号后的作为NoteGuide的图片（touch和touchhold不需要），如果您不使用冒号，那么将保持NoteGuide显示，即你可以输入k""让note保留TapLine（音符线）和HoldEnd（长条尾部一点），这是为了在使用不同skin时保持simai文本的整洁。
+特殊的是，冒号后的作为NoteGuide的图片（touchhold不需要），如果您不使用冒号，那么将保持NoteGuide显示，即你可以输入k""让note保留TapLine（音符线）和HoldEnd（长条尾部一点），这是为了在使用不同skin时保持simai文本的整洁。并且需要注意的是，TapLine是以缩放的方式实现的，可能会导致和你预期不同的结果，所以在你想要修改皮肤前，可以先看看修改的原皮的图片是怎么样的。
 
 ### **Tap**: 标准格式：1k"a.png:line.png"
 
@@ -22,7 +25,7 @@ ex 情况下会读取"a_ex.png"作为ex框
 
 ### **Hold**: 标准格式：1h[4:1]k"a.png:line.png;end.png"
 
-正常将a.png作为hold皮肤使用（hold本身需要拉长，所以图片一般来说会变形），line.png将作为TapLine使用，end.png将作为HoldEnd使用
+正常将a.png作为hold皮肤使用（hold本身需要拉长，所以图片一般来说会变形），line.png将作为TapLine使用，end.png将作为HoldEnd使用（特殊地，因为这个包含两个NoteGuide，即冒号后有两个贴图输入，所以完全隐身需要1h[4:1]k":;"）
 ```
 ex 情况下会读取"a_ex.png"作为ex框
 on（按下） 情况下会读取"a_on.png"作为on皮肤（若没有，则使用a.png）
@@ -60,9 +63,9 @@ Slidebar:
   所有 情况下会读取"*_0.png"到"*_11.png"作为slidebar皮肤
 ```
 
-### **Touch**: 标准格式：B1k"a.png"
+### **Touch**: 标准格式：B1k"a.png:border.png"
 
-将a.png作为四瓣touch使用
+将a.png作为四瓣touch使用，border.png将作为JustBorder使用（即touch四角的四个圆角线段）
 ```
 所有 情况下会读取"a_point.png"作为TouchPoint使用（touch中间一点）
 ```
@@ -76,3 +79,52 @@ Slidebar:
 on（按下） 情况下会读取"a_on.png"作为border的on皮肤（若没有，则使用a.png）
 off（松手） 情况下会读取"a_off.png"作为border的off皮肤（若没有，则使用a.png）
 ```
+
+# KustomWav
+## 使用方法
+`1k-5[4:2]k"1.png"'a.wav'`（当然！你也可以`1k-5[4:2]k'a.wav'`）
+在一个note中使用k（tap和slide分开判断），并在任意地方添加单引号包裹的音频文件路径
+## 详细介绍
+这将修改note音频。（性能损耗不是很大）
+
+皮肤文件在Assets\StreamingAssets\SFX\Kustom\下寻找，支持子路径（"abc/abc.wav"）
+
+---
+
+下列是各种note读取音频的逻辑（所有音频均不含有空检测，即你可以输入k''而让note静音）
+
+answer正解音，即低频的那一声敲木板是无法修改的 ~（话说，你也不能把目押和音押两个渠道都给切了让人玩吧）~ 
+
+特别地，tap，hold，touch因为其只在一同一时刻播放一个音效，所以你可以方便地直接通过"a.wav;b.wav"来叠加音效。
+
+### **Tap**: 标准格式：1k'a.wav'
+
+正常将a.wav作为tap判断音使用
+
+### **Hold**: 标准格式：1h[4:1]k'a.wav'
+
+同Tap，但是Hold头和尾都会播放
+
+### **Slide**: 标准格式：1-4[4:1]k'1.wav;2.wav;3.wav'
+
+（tap指星星头的判定音，star指启动音效，slide指星星判定音效（原版仅BreakSlide含有））
+
+当slide使用k时，不管tap处是否带k，优先按**已经为tap分配音频**处理，但是否使用分配的音频还得看tap带不带k。（即tap带k才能起效）
+
+| 引号内内容| 效果 |
+| ----- | ----- |
+| 1.wav | tap, star, slide均使用1.wav |
+| 1.wav;2.wav | tap, star使用1.wav, slide使用2.wav |
+| 1.wav;2.wav;3.wav | tap, star, slide分别使用三个音频 |
+
+### **Wifi**: 标准格式：1w5[4:1]k'1.wav;2.wav;3.wav'
+
+与slide相同
+
+### **Touch**: 标准格式：B1k'a.wav'
+
+与Tap相同
+
+### **TouchHold**: 标准格式：B1h[4:1]k'a.wav;b.wav'
+
+将a.wav作为TouchHoldRiser音效，即按着的判定音，但目前不支持停止，也就是说固定播放完整段音频。b.wav为结尾判定音效
