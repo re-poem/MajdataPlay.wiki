@@ -57,7 +57,7 @@ Slidebar:
 与slide相同
 ```
 Slidebar:
-  所有 情况下会读取"3_0.png"到"3_11.png"作为slidebar皮肤
+  所有 情况下会读取"*_0.png"到"*_11.png"作为slidebar皮肤
 ```
 
 ### **Touch**: 标准格式：B1k"a.png"
