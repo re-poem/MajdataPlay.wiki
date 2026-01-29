@@ -94,7 +94,7 @@ off（松手） 情况下会读取"a_off.png"作为border的off皮肤（若没�
 ## 详细介绍
 这将修改note音频。（性能损耗不是很大）
 
-皮肤文件在Assets\StreamingAssets\SFX\Kustom\下寻找，支持子路径（"abc/abc.wav"）
+音频文件在Assets\StreamingAssets\SFX\Kustom\下寻找，支持子路径（'abc/abc.wav'）
 
 ---
 
