@@ -81,7 +81,7 @@ Slidebar:
 
 将"a.png"作为TouchHoldBorder使用（即显示进度的那一圈彩色，一般修改此部分）
 ```
-所有 情况下会读取"a_1.png"\~"a_4.png"分别作为四瓣touchhold使用
+所有 情况下会读取"a_1.png"~"a_4.png"分别作为四瓣touchhold使用
 所有 情况下会读取"a_point.png"作为TouchPoint使用
 on（按下） 情况下会读取"a_on.png"作为border的on皮肤（若没有，则使用a.png）
 off（松手） 情况下会读取"a_off.png"作为border的off皮肤（若没有，则使用a.png）
