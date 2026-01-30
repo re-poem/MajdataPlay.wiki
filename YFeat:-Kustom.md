@@ -32,7 +32,7 @@ ex 情况下会读取"a_ex.png"作为ex框
 
 ### **Hold**: 标准格式：1h[4:1]k"a.png:line.png;end.png"
 
-正常将a.png作为hold皮肤使用（hold本身需要拉长，所以图片一般来说会变形），line.png将作为TapLine使用，end.png将作为HoldEnd使用（特殊地，因为这个包含两个NoteGuide，即冒号后有两个贴图输入，所以完全隐身需要1h[4:1]k":;"）
+正常将a.png作为hold皮肤使用（hold本身需要拉长，所以图片一般来说会变形），line.png将作为TapLine使用，end.png将作为HoldEnd使用（特殊地，因为这个包含两个NoteGuide，即冒号后有两个贴图输入，所以完全隐身需要1h[4:1]k":;"，而冒号后不带分号时会使用默认End，~非常便利~）
 ```
 ex 情况下会读取"a_ex.png"作为ex框
 on（按下） 情况下会读取"a_on.png"作为on皮肤（若没有，则使用a.png）
