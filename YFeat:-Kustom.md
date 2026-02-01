@@ -72,7 +72,7 @@ Slidebar:
 
 ### **Touch**: 标准格式：B1k"a.png:border.png"
 
-将a.png作为四瓣touch使用，border.png将作为JustBorder使用（即touch四角的四个圆角线段）
+将a.png作为四瓣touch使用，border.png将作为JustBorder使用（即touch四角的四个圆弧）（在View中会读取border_2和border_3，2和3的区别在于大小）
 ```
 所有 情况下会读取"a_point.png"作为TouchPoint使用（touch中间一点）
 ```
